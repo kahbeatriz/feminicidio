@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vozes Silenciadas</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#0b0613;
+    color:#f3e8ff;
+    overflow-x:hidden;
+}
+
+/* MENU */
+
+nav{
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+    background:rgba(15,5,25,0.95);
+    padding:20px 8%;
+    border-bottom:1px solid #4c1d95;
+}
+
+nav ul{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    list-style:none;
+}
+
+nav a{
+    text-decoration:none;
+    color:#e9d5ff;
+    font-weight:600;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#c084fc;
+}
+
+/* HERO */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(10,0,20,0.88),rgba(10,0,20,0.95)),
+    url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:50px;
+}
+
+.hero-content{
+    max-width:950px;
+}
+
+.hero h1{
+    font-size:4.5rem;
+    color:#d8b4fe;
+    margin-bottom:25px;
+    letter-spacing:2px;
+}
+
+.hero p{
+    font-size:1.3rem;
+    line-height:2;
+    color:#f5eaff;
+}
+
+/* GERAL */
+
+section{
+    padding:100px 10%;
+}
+
+.section-title{
+    font-size:2.7rem;
+    color:#c084fc;
+    margin-bottom:30px;
+    border-left:6px solid #7e22ce;
+    padding-left:18px;
+}
+
+.section-text{
+    line-height:2;
+    font-size:1.08rem;
+    color:#ede9fe;
+}
+
+/* CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+    margin-top:45px;
+}
+
+.card{
+    background:#14071f;
+    border:1px solid #4c1d95;
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 30px rgba(147,51,234,0.35);
+}
+
+.card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    filter:brightness(70%);
+}
+
+.card-content{
+    padding:25px;
+}
+
+.card-content h3{
+    color:#d8b4fe;
+    margin-bottom:15px;
+}
+
+.card-content p{
+    line-height:1.9;
+    color:#f5eaff;
+}
+
+/* LINHA DO TEMPO */
+
+.timeline{
+    margin-top:50px;
+}
+
+.timeline-item{
+    background:#160822;
+    border-left:5px solid #9333ea;
+    padding:30px;
+    margin-bottom:25px;
+    border-radius:15px;
+}
+
+.timeline-item h3{
+    color:#d8b4fe;
+    margin-bottom:15px;
+}
+
+.timeline-item p{
+    line-height:2;
+}
+
+/* ALERTA */
+
+.alert-box{
+    background:#180924;
+    border:1px solid #7e22ce;
+    border-radius:20px;
+    padding:40px;
+    margin-top:50px;
+}
+
+.alert-box h3{
+    color:#d8b4fe;
+    margin-bottom:20px;
+}
+
+.alert-box p{
+    line-height:2;
+}
+
+/* SOS */
+
+.sos-area{
+    text-align:center;
+    margin-top:60px;
+}
+
+.sos-button{
+    width:190px;
+    height:190px;
+    border-radius:50%;
+    border:none;
+    background:
+    radial-gradient(circle,#9333ea,#4c1d95);
+    color:white;
+    font-size:2rem;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.4s;
+    box-shadow:0 0 40px rgba(147,51,234,0.5);
+}
+
+.sos-button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 60px rgba(192,132,252,0.8);
+}
+
+.sos-text{
+    margin-top:25px;
+    color:#d8b4fe;
+    line-height:1.8;
+}
+
+/* FOOTER */
+
+footer{
+    background:#12051b;
+    padding:40px;
+    text-align:center;
+    color:#c4b5fd;
+    border-top:1px solid #4c1d95;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:2.8rem;
+    }
+
+    nav ul{
+        flex-direction:column;
+        gap:15px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+
+<nav>
+
+<ul>
+<li><a href="#sobre">Sobre</a></li>
+<li><a href="#educacao">Educação Sexual</a></li>
+<li><a href="#protecao">Proteção</a></li>
+<li><a href="#leis">Leis</a></li>
+<li><a href="#emergencia">Emergência</a></li>
+</ul>
+
+</nav>
+
+<!-- HERO -->
+
+<header class="hero">
+
+<div class="hero-content">
+
+<h1>VOZES SILENCIADAS</h1>
+
+<p>
+O feminicídio é uma das formas mais cruéis de violência contra a mulher.
+Todos os dias mulheres sofrem agressões físicas,
+psicológicas,
+sexuais e emocionais dentro de suas próprias casas,
+nas ruas,
+na escola e no trabalho.
+
+<br><br>
+
+Informação,
+proteção
+e conscientização salvam vidas.
+Nenhuma mulher deve viver com medo.
+</p>
+
+</div>
+
+</header>
+
+<!-- SOBRE -->
+
+<section id="sobre">
+
+<h2 class="section-title">
+O que é Feminicídio?
+</h2>
+
+<p class="section-text">
+
+Feminicídio é o assassinato de mulheres motivado pela violência de gênero.
+Na maioria dos casos,
+o crime acontece após ameaças,
+agressões,
+controle psicológico,
+ciúmes excessivos,
+manipulação emocional
+e violência doméstica.
+
+<br><br>
+
+Muitas vítimas não denunciam por medo,
+dependência financeira,
+ameaças ou pressão emocional.
+Reconhecer os sinais de abuso pode evitar tragédias.
+
+</p>
+
+<div class="cards">
+
+<div class="card">
+
+<img src="2011339 (1).jpg"
+alt="Mulher triste">
+
+<div class="card-content">
+
+<h3>Violência Psicológica</h3>
+
+<p>
+Humilhações,
+ameaças,
+isolamento social,
+controle emocional,
+chantagens
+e manipulação.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="Principal_violencia_contra_mulher.jpg"
+alt="Mulher chorando">
+
+<div class="card-content">
+
+<h3>Violência Física</h3>
+
+<p>
+Agressões,
+empurrões,
+espancamentos,
+queimaduras
+e qualquer ato que cause dor física.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="violencia-mulher.webp"
+alt="Mulher machucada">
+
+<div class="card-content">
+
+<h3>Violência Sexual</h3>
+
+<p>
+Toques sem consentimento,
+abusos,
+coerção sexual,
+assédio
+e relações forçadas.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- EDUCAÇÃO SEXUAL -->
+
+<section id="educacao">
+
+<h2 class="section-title">
+Educação Sexual e Conscientização
+</h2>
+
+<p class="section-text">
+
+A educação sexual ajuda mulheres e meninas
+a reconhecer situações abusivas,
+entender seus direitos
+e fortalecer sua autonomia.
+
+<br><br>
+
+Consentimento significa que ninguém pode tocar,
+beijar
+ou realizar qualquer ato íntimo sem autorização clara.
+O silêncio não é consentimento.
+
+<br><br>
+
+Seios,
+nádegas,
+coxas íntimas
+e região genital são partes privadas do corpo
+e devem ser respeitadas.
+
+</p>
+
+<div class="timeline">
+
+<div class="timeline-item">
+
+<h3>1. Reconheça sinais de abuso</h3>
+
+<p>
+Ciúmes excessivos,
+controle de roupas,
+monitoramento do celular,
+ameaças,
+isolamento social
+e agressividade constante são sinais de relacionamento abusivo.
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>2. Métodos de prevenção</h3>
+
+<p>
+• Compartilhe localização com familiares.<br>
+• Evite locais isolados.<br>
+• Tenha contatos de emergência.<br>
+• Guarde provas de ameaças.<br>
+• Procure apoio psicológico.<br>
+• Denuncie agressões imediatamente.<br>
+• Utilize aplicativos de segurança.
+</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>3. Apoio emocional e jurídico</h3>
+
+<p>
+Buscar ajuda psicológica,
+assistência social
+e orientação jurídica pode ajudar mulheres
+a sair de situações de violência.
+</p>
+
+</div>
+
+</div>
+
+<!-- IMAGENS EDUCATIVAS -->
+
+<div class="cards">
+
+<div class="card">
+
+<img src="abuso-sexual-tept-ippr-1-1024x683.jpg"
+alt="Proteção feminina">
+
+<div class="card-content">
+
+<h3>Respeito ao Corpo</h3>
+
+<p>
+Toda mulher possui direito ao respeito,
+à segurança
+e à autonomia sobre o próprio corpo.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<img src="1-violência-sexual.png"
+alt="Educação sexual">
+
+<div class="card-content">
+
+<h3>Partes Íntimas</h3>
+
+<p>
+Toques sem consentimento em regiões íntimas
+configuram violência
+e devem ser denunciados.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PROTEÇÃO -->
+
+<section id="protecao">
+
+<h2 class="section-title">
+Como se Proteger
+</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<div class="card-content">
+
+<h3>Na Escola</h3>
+
+<p>
+• Denuncie assédio à direção.<br>
+• Evite locais isolados.<br>
+• Guarde provas de ameaças.<br>
+• Procure apoio psicológico.<br>
+• Não normalize violência verbal.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<h3>No Trabalho</h3>
+
+<p>
+• Registre mensagens abusivas.<br>
+• Acione o RH.<br>
+• Procure testemunhas.<br>
+• Conheça seus direitos.<br>
+• Denuncie assédio sexual.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<h3>Nas Ruas</h3>
+
+<p>
+• Compartilhe localização.<br>
+• Use apps de segurança.<br>
+• Prefira locais iluminados.<br>
+• Tenha contatos de emergência.<br>
+• Procure ajuda em locais públicos.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- LEIS -->
+
+<section id="leis">
+
+<h2 class="section-title">
+Leis de Proteção à Mulher
+</h2>
+
+<div class="cards">
+
+<div class="card">
+
+<div class="card-content">
+
+<h3>Lei Maria da Penha</h3>
+
+<p>
+Protege mulheres contra violência doméstica,
+garantindo medidas protetivas,
+afastamento do agressor
+e assistência jurídica.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<h3>Lei do Feminicídio</h3>
+
+<p>
+Considera homicídio contra mulheres
+por violência de gênero
+como crime hediondo.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<h3>Lei de Importunação Sexual</h3>
+
+<p>
+Criminaliza toques sem consentimento,
+assédios
+e abusos em espaços públicos.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<h3>Lei do Stalking</h3>
+
+<p>
+Criminaliza perseguição física ou virtual,
+ameaças constantes
+e monitoramento obsessivo.
+</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-content">
+
+<h3>Lei Carolina Dieckmann</h3>
+
+<p>
+Protege mulheres contra invasão de dispositivos,
+vazamento de imagens íntimas
+e crimes virtuais.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- EMERGÊNCIA -->
+
+<section id="emergencia">
+
+<h2 class="section-title">
+Central de Emergência
+</h2>
+
+<p class="section-text">
+
+Em caso de perigo,
+o sistema pode acionar ajuda rapidamente.
+O botão SOS pode ser integrado futuramente
+com localização em tempo real,
+aplicativos móveis
+e reconhecimento por voz.
+
+</p>
+
+<div class="sos-area">
+
+<button class="sos-button"
+onclick="acionarEmergencia()">
+
+SOS
+
+</button>
+
+<p class="sos-text">
+
+Clique para acionar uma ligação de emergência.
+Palavra-chave ativada:
+<strong>"socorro"</strong>
+
+</p>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+© 2026 | Vozes Silenciadas — Informação, proteção e conscientização.
+</p>
+
+</footer>
+
+<script>
+
+function acionarEmergencia(){
+
+const confirmar =
+confirm("Deseja acionar a emergência policial?");
+
+if(confirmar){
+
+window.location.href = "tel:190";
+
+}
+
+}
+
+/* RECONHECIMENTO DE VOZ */
+
+const SpeechRecognition =
+window.SpeechRecognition ||
+window.webkitSpeechRecognition;
+
+if(SpeechRecognition){
+
+const recognition =
+new SpeechRecognition();
+
+recognition.lang = "pt-BR";
+recognition.continuous = true;
+
+recognition.onresult = function(event){
+
+const fala =
+event.results[event.results.length -1][0]
+.transcript.toLowerCase();
+
+if(fala.includes("socorro")){
+
+alert("Palavra de emergência detectada.");
+
+window.location.href = "tel:190";
+
+}
+
+};
+
+recognition.start();
+
+}
+
+</script>
+
+</body>
+</html>
